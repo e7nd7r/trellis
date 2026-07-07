@@ -1,0 +1,66 @@
+# Trello Project Configuration for Trellis Development
+# This indexes cards from the Trellis development board
+
+name = "Trellis Development"
+description = "Development and task tracking for the Trellis CLI project"
+
+[[boards]]
+id = "692d0e2fbbb6b18c34fe2491"
+name = "Trellis"
+description = "Trellis development board"
+
+# Vector Database Configuration
+[vectordb]
+engine = "sqlite"
+path = ".trello-vectors.db"  # Store in project directory
+distance = "cosine"          # Cosine similarity for text embeddings
+
+# Embedding Configuration
+# Using FastEmbed for local, offline processing
+[embedding]
+provider = "fastembed"
+model = "bge-small-en-v1.5-q"  # Quantized model for faster processing
+show_download_progress = true
+
+# Alternative configurations (uncomment to use):
+
+## For better quality (larger model):
+# [embedding]
+# provider = "fastembed"
+# model = "bge-base-en-v1.5"
+# show_download_progress = true
+
+## For GPU-accelerated processing with Ollama:
+# [embedding]
+# provider = "ollama"
+# base_url = "http://localhost:11434"
+# model = "mxbai-embed-large"
+# timeout_secs = 30
+
+## For cloud-based high-quality embeddings:
+# [embedding]
+# provider = "voyage"
+# model = "voyage-code-2"  # Optimized for code/technical content
+# api_key_env = "VOYAGE_API_KEY"
+
+# Documentation Collections
+# Index documentation files for semantic search
+
+[[collections]]
+name = "docs"
+source = "./docs"
+patterns = ["**/*.md"]
+content_type = "documentation"
+
+[[collections]]
+name = "designs"
+source = "./designs"
+patterns = ["**/*.md"]
+content_type = "documentation"
+
+# Notes:
+# 1. Replace REPLACE_WITH_YOUR_BOARD_ID with your actual Trello board ID
+#    - Find it in your board URL: https://trello.com/b/{BOARD_ID}/board-name
+# 2. Make sure you've authenticated: cargo run -- auth
+# 3. Index cards: cargo run -- project index
+# 4. Check status: cargo run -- project status

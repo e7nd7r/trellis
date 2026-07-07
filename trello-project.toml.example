@@ -1,0 +1,131 @@
+# Trello Project Configuration
+# Copy this file to 'trello-project.toml' in your project directory and customize
+
+# Name of your project
+name = "My Trello Project"
+
+# Optional description
+description = "Project tracking board for my awesome project"
+
+# =============================================================================
+# Vector Database Configuration
+# =============================================================================
+[vectordb]
+engine = "sqlite"           # Currently only SQLite is supported
+path = ".trello-vectors.db" # Path to database file (relative or absolute)
+distance = "cosine"         # Distance metric: cosine, euclidean, or dot
+
+# =============================================================================
+# Embedding Provider Configuration
+# =============================================================================
+# Choose one of: fastembed, ollama, or voyage
+
+## Option 1: FastEmbed (Local, no network required)
+[embedding]
+provider = "fastembed"
+model = "bge-small-en-v1.5-q"  # Fast, quantized model (384 dimensions)
+show_download_progress = true
+
+# Available FastEmbed models:
+# - bge-small-en-v1.5     (384d, good quality, fast)
+# - bge-small-en-v1.5-q   (384d, quantized, faster)
+# - bge-base-en-v1.5      (768d, better quality)
+# - bge-base-en-v1.5-q    (768d, quantized)
+# - bge-large-en-v1.5     (1024d, best quality, slower)
+# - all-minilm-l6-v2      (384d)
+# - all-minilm-l12-v2     (384d)
+# - nomic-embed-text-v1   (768d)
+# - nomic-embed-text-v1.5 (768d)
+# - multilingual-e5-large (1024d, multilingual)
+
+## Option 2: Ollama (Self-hosted)
+# [embedding]
+# provider = "ollama"
+# base_url = "http://localhost:11434"
+# model = "mxbai-embed-large"  # 1024 dimensions
+# timeout_secs = 30
+
+# Available Ollama models (must be pulled first):
+# - mxbai-embed-large  (1024d)
+# - nomic-embed-text   (768d)
+# - all-minilm         (384d)
+
+## Option 3: Voyage AI (Cloud, requires API key)
+# [embedding]
+# provider = "voyage"
+# model = "voyage-2"  # 1024 dimensions
+# api_key_env = "VOYAGE_API_KEY"  # Environment variable name
+
+# Available Voyage models:
+# - voyage-2                (1024d, general purpose)
+# - voyage-code-2           (1536d, code-optimized)
+# - voyage-lite-02-instruct (1024d, lightweight)
+
+# Distance Metrics:
+# - cosine    : Measures angular similarity (recommended for most embeddings)
+# - euclidean : Measures straight-line distance
+# - dot       : Dot product similarity (assumes normalized vectors)
+
+# =============================================================================
+# Board Configuration (Required)
+# =============================================================================
+# Configure one or more Trello boards to index.
+# Get board ID from the board URL: https://trello.com/b/{BOARD_ID}/board-name
+
+[[boards]]
+id = "your-board-id-here"
+name = "Development"
+description = "Engineering tasks and features"
+
+# Add more boards as needed:
+# [[boards]]
+# id = "another-board-id"
+# name = "Marketing"
+# description = "Marketing campaigns and content"
+
+# =============================================================================
+# Documentation Collections (Optional)
+# =============================================================================
+# Index local documentation files for semantic search alongside Trello cards.
+# Each collection indexes markdown files from a source directory.
+
+## Example: Index project documentation
+# [[collections]]
+# name = "docs"                    # Collection name (used for filtering)
+# source = "./docs"                # Root directory containing documents
+# patterns = ["**/*.md"]           # Glob patterns to match files
+
+## Example: Index design documents
+# [[collections]]
+# name = "designs"
+# source = "./designs"
+# patterns = ["*.md"]
+
+## Example: Collection with custom embedding provider
+# [[collections]]
+# name = "api-docs"
+# source = "./api"
+# patterns = ["**/*.md"]
+# [collections.embedding]
+# provider = "voyage"
+# model = "voyage-2"
+# api_key_env = "VOYAGE_API_KEY"
+
+# Glob Pattern Examples:
+# - *.md           : Markdown files in root directory only
+# - **/*.md        : All markdown files recursively
+# - docs/**/*.md   : All markdown in docs/ subdirectory
+# - *.{md,txt}     : Multiple extensions
+
+# Front Matter Support:
+# Documents can include YAML (---) or TOML (+++) front matter:
+#
+# ---
+# title: Getting Started
+# description: How to set up the project
+# tags:
+#   - tutorial
+#   - setup
+# ---
+#
+# The title, description, and tags are indexed for better search relevance.

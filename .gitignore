@@ -1,0 +1,20 @@
+# Rust
+/target/
+Cargo.lock
+
+# Coverage reports
+/target/llvm-cov/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+
+# Project-specific files
+.trello-vectors.db
+.fastembed_cache/
