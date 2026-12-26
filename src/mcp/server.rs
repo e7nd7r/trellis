@@ -97,9 +97,7 @@ impl TrelloMcpServer {
         if version::needs_database_recreation()? {
             db.reset()?;
             tracing::info!("Vector database reset due to version change");
-            eprintln!(
-                "[Trellis] Database schema version changed. Vector database has been reset."
-            );
+            eprintln!("[Trellis] Database schema version changed. Vector database has been reset.");
             eprintln!("[Trellis] Run 'index_project' to re-index your cards.");
             version::write_current_version()?;
         }
